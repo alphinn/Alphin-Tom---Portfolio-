@@ -289,36 +289,50 @@ h1,.tl h3,.proj h3,.intro b,.logo{font-family:var(--title)}
 /* project groups + MBA project cards */
 .pgroup{font:800 1.5rem var(--display);margin:46px 0 18px;display:flex;align-items:center;gap:14px}
 .pgroup::after{content:"";flex:1;height:1px;background:var(--line)}
-.mba{display:grid;gap:22px}
-.mrow{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
-.minfo,.mchart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-soft);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
-@media (hover:hover){.minfo:hover,.mchart:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 30px rgba(21,35,31,.14)}}
-.mtop,.ctop{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px 12px}
-.mtag{border:1px solid var(--accent);border-radius:8px;padding:4px 12px;font:600 .8rem var(--display);color:var(--acc-text);white-space:nowrap}
-.mmeta{color:var(--muted);font-size:.88rem;font-weight:500}
-.mtitle{font:700 1.3rem/1.25 var(--title);margin:16px 0 10px}
-.mdesc{color:var(--muted);font-size:.98rem}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px}
-.kpis span{display:block;font:600 .7rem var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.kpis b{display:block;font:800 1.05rem var(--display);margin-top:4px}
-.minfo .tools-h{margin-top:16px}
-.mfoot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;font-style:italic}
-.ctop h4{font:700 1.02rem/1.3 var(--display)}
-.mchart{display:flex;flex-direction:column}
-.mchart svg{width:100%;height:auto;margin:auto 0 10px}
+.mba{display:grid;gap:14px;padding-bottom:6px}
+.mrow{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-soft);outline:none;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.mrow:focus-visible{outline:3px solid var(--acc-text);outline-offset:3px}
+.mmain{display:grid;grid-template-columns:1fr 280px;gap:22px;padding:16px 20px;align-items:center}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.mtag{border:1px solid var(--accent);border-radius:8px;padding:3px 10px;font:600 .76rem var(--display);color:var(--acc-text);white-space:nowrap}
+.mhint{font-size:.78rem;color:var(--muted);font-style:italic}
+.mhint::after{content:"Tap for details"}
+.mtitle{font:700 1.1rem/1.25 var(--title);margin:10px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.kpis span{display:block;font:600 .66rem var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.kpis b{display:block;font:800 1rem var(--display);margin-top:2px}
+.mchart .ctitle{font:700 .8rem var(--display);color:var(--muted);margin-bottom:4px}
+.mchart svg{display:block;width:100%;height:auto}
 .gl{stroke:var(--line);stroke-width:1}
-.ax{fill:var(--muted);font:14px var(--body)}
-.ln{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-.ln.s1{stroke:var(--acc-fill)}.ln.s2{stroke:var(--hl);stroke-dasharray:7 5}
-.pt{stroke:var(--card);stroke-width:2}.pt.s1{fill:var(--acc-fill)}.pt.s2{fill:var(--hl)}
+.ax{fill:var(--muted);font:10px var(--body)}
+.ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.ln.s1{stroke:var(--acc-fill)}.ln.s2{stroke:var(--hl);stroke-dasharray:6 4}
+.pt{stroke:var(--card);stroke-width:1.5}.pt.s1{fill:var(--acc-fill)}.pt.s2{fill:var(--hl)}
 .bar.b1{fill:var(--accent)}.bar.b2{fill:var(--acc-fill)}.bar.b3{fill:var(--hl)}
-.bv{fill:var(--ink);font:700 15px var(--display);text-anchor:middle}
-.legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted);margin-top:auto}
-.legend li{display:flex;align-items:center;gap:7px}
-.sw{display:inline-block;width:18px;height:10px;border-radius:3px}
+.bv{fill:var(--ink);font:700 10px var(--display);text-anchor:middle}
+.legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.72rem;color:var(--muted);margin-top:2px}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:8px;border-radius:2px}
 .sw.s1,.sw.b2{background:var(--acc-fill)}.sw.s2,.sw.b3{background:var(--hl)}.sw.b1{background:var(--accent)}
-.cnote{margin-top:10px;font-size:.9rem;color:var(--muted);font-style:italic}
-@media(max-width:860px){.mrow{grid-template-columns:1fr}}
+/* details: in-flow accordion (touch / narrow screens) */
+.mextra{overflow:hidden;max-height:0;transition:max-height .4s ease}
+.mextra>div{padding:14px 20px 18px;border-top:1px solid var(--line)}
+.mrow.open .mextra{max-height:900px}
+.mdesc{color:var(--muted);font-size:.95rem}
+.mextra .chips{margin-top:12px}
+.mextra .tools-h{margin-top:14px}
+.mextra .tools-h+.chips{margin-top:8px}
+.mfoot{margin-top:14px;color:var(--muted);font-size:.88rem;font-style:italic}
+.cnote{margin-top:6px;font-size:.88rem;color:var(--muted);font-style:italic}
+/* hover devices on wide screens: magnify + floating details panel */
+@media (hover:hover) and (min-width:861px){
+  .mhint::after{content:"Hover for details"}
+  .mextra{position:absolute;left:-1px;right:-1px;top:100%;max-height:none;overflow:visible;opacity:0;visibility:hidden;transform:translateY(-6px);background:var(--card);border:1px solid var(--accent);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 20px 36px rgba(21,35,31,.2);z-index:6;transition:opacity .25s,transform .25s,visibility .25s}
+  .mextra>div{border-top:1px solid var(--line)}
+  .mrow:hover,.mrow:focus-within{transform:scale(1.035);z-index:10;border-color:var(--accent);border-radius:16px 16px 0 0;box-shadow:0 12px 26px rgba(21,35,31,.14)}
+  .mrow:hover .mextra,.mrow:focus-within .mextra{opacity:1;visibility:visible;transform:none}
+}
+@media(max-width:860px){.mmain{grid-template-columns:1fr}.mchart{max-width:340px}}
 </style>
 </head>
 <body>
@@ -471,56 +485,56 @@ h1,.tl h3,.proj h3,.intro b,.logo{font-family:var(--title)}
 
     <h3 class="pgroup">MBA Projects</h3>
     <div class="mba">
-      <div class="mrow">
-        <article class="minfo">
-          <div class="mtop"><span class="mtag">ACCM506 • Financial Reporting &amp; Analysis – I</span><span class="mmeta">Individual • CA-2 • FY2024–FY2026</span></div>
-          <h4 class="mtitle">Ratio Analysis: Ingersoll-Rand (India) vs ELGI Equipments</h4>
-          <p class="mdesc">Nine-ratio comparison of liquidity, profitability and solvency, with a DuPont breakdown of ROE and strategies to protect Ingersoll-Rand’s cash and working capital as it builds a new plant.</p>
-          <div class="kpis"><div><span>FY26 ROE (IR vs ELGI)</span><b>41.58% vs 19.28%</b></div><div><span>FY26 Current ratio</span><b>1.87x (from 2.57x)</b></div><div><span>FY26 Debt-equity</span><b>0.01x vs 0.24x</b></div></div>
+      <div class="mrow" tabindex="0" aria-label="Ratio Analysis: Ingersoll-Rand (India) vs ELGI Equipments">
+        <div class="mmain">
+          <div class="mleft">
+            <div class="mtop"><span class="mtag">ACCM506 • Financial Reporting</span><span class="mhint"></span></div>
+            <h4 class="mtitle">Ratio Analysis: Ingersoll-Rand (India) vs ELGI Equipments</h4>
+            <div class="kpis"><div><span>FY26 ROE (IR vs ELGI)</span><b>41.58% vs 19.28%</b></div><div><span>FY26 Current ratio</span><b>1.87x (was 2.57x)</b></div><div><span>FY26 Debt-equity</span><b>0.01x vs 0.24x</b></div></div>
+          </div>
+          <div class="mchart"><p class="ctitle">Return on equity, FY24–FY26</p><svg viewBox="0 0 270 118" role="img" aria-label="Return on equity of Ingersoll-Rand India and ELGI, FY2024 to FY2026"><line class="gl" x1="34" x2="262" y1="96.0" y2="96.0"/><text class="ax" x="29" y="99.5" text-anchor="end">0%</text><line class="gl" x1="34" x2="262" y1="53.0" y2="53.0"/><text class="ax" x="29" y="56.5" text-anchor="end">25%</text><line class="gl" x1="34" x2="262" y1="10.0" y2="10.0"/><text class="ax" x="29" y="13.5" text-anchor="end">50%</text><text class="ax" x="56.0" y="112" text-anchor="middle">FY24</text><text class="ax" x="148.0" y="112" text-anchor="middle">FY25</text><text class="ax" x="240.0" y="112" text-anchor="middle">FY26</text><polyline class="ln s1" points="56.0,30.1 148.0,20.5 240.0,24.5"/><circle class="pt s1" cx="56.0" cy="30.1" r="3.5"><title>Ingersoll-Rand FY24: 38.33%</title></circle><circle class="pt s1" cx="148.0" cy="20.5" r="3.5"><title>Ingersoll-Rand FY25: 43.9%</title></circle><circle class="pt s1" cx="240.0" cy="24.5" r="3.5"><title>Ingersoll-Rand FY26: 41.58%</title></circle><polyline class="ln s2" points="56.0,62.7 148.0,63.7 240.0,62.8"/><circle class="pt s2" cx="56.0" cy="62.7" r="3.5"><title>ELGI FY24: 19.37%</title></circle><circle class="pt s2" cx="148.0" cy="63.7" r="3.5"><title>ELGI FY25: 18.77%</title></circle><circle class="pt s2" cx="240.0" cy="62.8" r="3.5"><title>ELGI FY26: 19.28%</title></circle></svg><ul class="legend"><li><i class="sw s1"></i>Ingersoll-Rand</li><li><i class="sw s2"></i>ELGI</li></ul></div>
+        </div>
+        <div class="mextra"><div>
+          <p class="mdesc">Nine-ratio comparison of liquidity, profitability and solvency over FY2024–FY2026, with a DuPont breakdown of ROE and strategies to protect Ingersoll-Rand’s cash and working capital as it builds a new plant.</p>
           <ul class="chips"><li>Ratio analysis</li><li>DuPont ROE</li><li>Liquidity &amp; solvency</li><li>Peer benchmarking</li></ul>
           <h4 class="tools-h">Tools Used</h4>
           <ul class="chips"><li>Excel</li><li>Screener.in</li><li>StockAnalysis.com</li></ul>
-          <p class="mfoot">Individual report • ACCM506</p>
-        </article>
-        <article class="mchart">
-          <div class="ctop"><h4>Return on Equity: Ingersoll-Rand vs ELGI</h4><span class="mtag">ACCM506 Data</span></div>
-          <svg viewBox="0 0 520 290" role="img" aria-label="Return on equity of Ingersoll-Rand India and ELGI Equipments, FY2024 to FY2026"><line class="gl" x1="48" x2="504" y1="244.0" y2="244.0"/><text class="ax" x="40" y="248.0" text-anchor="end">0%</text><line class="gl" x1="48" x2="504" y1="198.4" y2="198.4"/><text class="ax" x="40" y="202.4" text-anchor="end">10%</text><line class="gl" x1="48" x2="504" y1="152.8" y2="152.8"/><text class="ax" x="40" y="156.8" text-anchor="end">20%</text><line class="gl" x1="48" x2="504" y1="107.2" y2="107.2"/><text class="ax" x="40" y="111.2" text-anchor="end">30%</text><line class="gl" x1="48" x2="504" y1="61.6" y2="61.6"/><text class="ax" x="40" y="65.6" text-anchor="end">40%</text><line class="gl" x1="48" x2="504" y1="16.0" y2="16.0"/><text class="ax" x="40" y="20.0" text-anchor="end">50%</text><text class="ax" x="82.0" y="266" text-anchor="middle">FY2024</text><text class="ax" x="276.0" y="266" text-anchor="middle">FY2025</text><text class="ax" x="470.0" y="266" text-anchor="middle">FY2026</text><polyline class="ln s1" points="82.0,69.2 276.0,43.8 470.0,54.4"/><circle class="pt s1" cx="82.0" cy="69.2" r="4.5"><title>Ingersoll-Rand FY2024: 38.33</title></circle><circle class="pt s1" cx="276.0" cy="43.8" r="4.5"><title>Ingersoll-Rand FY2025: 43.9</title></circle><circle class="pt s1" cx="470.0" cy="54.4" r="4.5"><title>Ingersoll-Rand FY2026: 41.58</title></circle><polyline class="ln s2" points="82.0,155.7 276.0,158.4 470.0,156.1"/><circle class="pt s2" cx="82.0" cy="155.7" r="4.5"><title>ELGI FY2024: 19.37</title></circle><circle class="pt s2" cx="276.0" cy="158.4" r="4.5"><title>ELGI FY2025: 18.77</title></circle><circle class="pt s2" cx="470.0" cy="156.1" r="4.5"><title>ELGI FY2026: 19.28</title></circle></svg>
-          <ul class="legend"><li><i class="sw s1"></i>Ingersoll-Rand</li><li><i class="sw s2"></i>ELGI</li></ul>
-        </article>
+          <p class="mfoot">Individual report • CA-2 • ACCM506 Financial Reporting, Statements and Analysis – I</p>
+        </div></div>
       </div>
-      <div class="mrow">
-        <article class="minfo">
-          <div class="mtop"><span class="mtag">Corporate Finance • Cost of Capital</span><span class="mmeta">Group report • FY2020-21 to FY2024-25</span></div>
-          <h4 class="mtitle">Cost of Capital (WACC) of Eicher Motors Ltd.</h4>
+      <div class="mrow" tabindex="0" aria-label="Cost of Capital (WACC) of Eicher Motors Ltd.">
+        <div class="mmain">
+          <div class="mleft">
+            <div class="mtop"><span class="mtag">Corporate Finance</span><span class="mhint"></span></div>
+            <h4 class="mtitle">Cost of Capital (WACC) of Eicher Motors Ltd.</h4>
+            <div class="kpis"><div><span>WACC range</span><b>10.91%–14.28%</b></div><div><span>FY25 WACC</span><b>12.12%</b></div><div><span>FY25 debt share</span><b>~0.3% of capital</b></div></div>
+          </div>
+          <div class="mchart"><p class="ctitle">Cost of equity vs WACC, FY21–FY25</p><svg viewBox="0 0 270 118" role="img" aria-label="Eicher Motors cost of equity and WACC, FY21 to FY25"><line class="gl" x1="34" x2="262" y1="96.0" y2="96.0"/><text class="ax" x="29" y="99.5" text-anchor="end">8%</text><line class="gl" x1="34" x2="262" y1="53.0" y2="53.0"/><text class="ax" x="29" y="56.5" text-anchor="end">12%</text><line class="gl" x1="34" x2="262" y1="10.0" y2="10.0"/><text class="ax" x="29" y="13.5" text-anchor="end">16%</text><text class="ax" x="56.0" y="112" text-anchor="middle">FY21</text><text class="ax" x="102.0" y="112" text-anchor="middle">FY22</text><text class="ax" x="148.0" y="112" text-anchor="middle">FY23</text><text class="ax" x="194.0" y="112" text-anchor="middle">FY24</text><text class="ax" x="240.0" y="112" text-anchor="middle">FY25</text><polyline class="ln s1" points="56.0,64.5 102.0,64.6 148.0,28.2 194.0,44.2 240.0,51.6"/><circle class="pt s1" cx="56.0" cy="64.5" r="3.5"><title>Cost of equity FY21: 10.93%</title></circle><circle class="pt s1" cx="102.0" cy="64.6" r="3.5"><title>Cost of equity FY22: 10.92%</title></circle><circle class="pt s1" cx="148.0" cy="28.2" r="3.5"><title>Cost of equity FY23: 14.31%</title></circle><circle class="pt s1" cx="194.0" cy="44.2" r="3.5"><title>Cost of equity FY24: 12.82%</title></circle><circle class="pt s1" cx="240.0" cy="51.6" r="3.5"><title>Cost of equity FY25: 12.13%</title></circle><polyline class="ln s2" points="56.0,64.7 102.0,64.6 148.0,28.5 194.0,44.3 240.0,51.7"/><circle class="pt s2" cx="56.0" cy="64.7" r="3.5"><title>WACC FY21: 10.91%</title></circle><circle class="pt s2" cx="102.0" cy="64.6" r="3.5"><title>WACC FY22: 10.92%</title></circle><circle class="pt s2" cx="148.0" cy="28.5" r="3.5"><title>WACC FY23: 14.28%</title></circle><circle class="pt s2" cx="194.0" cy="44.3" r="3.5"><title>WACC FY24: 12.81%</title></circle><circle class="pt s2" cx="240.0" cy="51.7" r="3.5"><title>WACC FY25: 12.12%</title></circle></svg><ul class="legend"><li><i class="sw s1"></i>Cost of equity</li><li><i class="sw s2"></i>WACC</li></ul></div>
+        </div>
+        <div class="mextra"><div>
           <p class="mdesc">Five-year estimate of cost of equity (CAPM), after-tax cost of debt and WACC for the maker of Royal Enfield, benchmarked against the financing structures of Bajaj Auto and Hero MotoCorp.</p>
-          <div class="kpis"><div><span>WACC range</span><b>10.91%–14.28%</b></div><div><span>FY25 WACC</span><b>12.12%</b></div><div><span>FY25 debt share</span><b>~0.3% of capital</b></div></div>
           <ul class="chips"><li>CAPM &amp; WACC</li><li>Capital structure</li><li>Peer benchmarking</li></ul>
           <h4 class="tools-h">Tools Used</h4>
           <ul class="chips"><li>CAPM model</li><li>Damodaran risk-premium data</li><li>Company annual reports</li></ul>
-          <p class="mfoot">Group report • 4 authors</p>
-        </article>
-        <article class="mchart">
-          <div class="ctop"><h4>Eicher Motors: Cost of Equity vs WACC</h4><span class="mtag">CAPM</span></div>
-          <svg viewBox="0 0 520 290" role="img" aria-label="Eicher Motors cost of equity and WACC, FY21 to FY25"><line class="gl" x1="48" x2="504" y1="244.0" y2="244.0"/><text class="ax" x="40" y="248.0" text-anchor="end">8%</text><line class="gl" x1="48" x2="504" y1="187.0" y2="187.0"/><text class="ax" x="40" y="191.0" text-anchor="end">10%</text><line class="gl" x1="48" x2="504" y1="130.0" y2="130.0"/><text class="ax" x="40" y="134.0" text-anchor="end">12%</text><line class="gl" x1="48" x2="504" y1="73.0" y2="73.0"/><text class="ax" x="40" y="77.0" text-anchor="end">14%</text><line class="gl" x1="48" x2="504" y1="16.0" y2="16.0"/><text class="ax" x="40" y="20.0" text-anchor="end">16%</text><text class="ax" x="82.0" y="266" text-anchor="middle">FY21</text><text class="ax" x="179.0" y="266" text-anchor="middle">FY22</text><text class="ax" x="276.0" y="266" text-anchor="middle">FY23</text><text class="ax" x="373.0" y="266" text-anchor="middle">FY24</text><text class="ax" x="470.0" y="266" text-anchor="middle">FY25</text><polyline class="ln s1" points="82.0,160.5 179.0,160.8 276.0,64.2 373.0,106.6 470.0,126.3"/><circle class="pt s1" cx="82.0" cy="160.5" r="4.5"><title>Cost of equity (Ke) FY21: 10.93</title></circle><circle class="pt s1" cx="179.0" cy="160.8" r="4.5"><title>Cost of equity (Ke) FY22: 10.92</title></circle><circle class="pt s1" cx="276.0" cy="64.2" r="4.5"><title>Cost of equity (Ke) FY23: 14.31</title></circle><circle class="pt s1" cx="373.0" cy="106.6" r="4.5"><title>Cost of equity (Ke) FY24: 12.82</title></circle><circle class="pt s1" cx="470.0" cy="126.3" r="4.5"><title>Cost of equity (Ke) FY25: 12.13</title></circle><polyline class="ln s2" points="82.0,161.1 179.0,160.8 276.0,65.0 373.0,106.9 470.0,126.6"/><circle class="pt s2" cx="82.0" cy="161.1" r="4.5"><title>WACC FY21: 10.91</title></circle><circle class="pt s2" cx="179.0" cy="160.8" r="4.5"><title>WACC FY22: 10.92</title></circle><circle class="pt s2" cx="276.0" cy="65.0" r="4.5"><title>WACC FY23: 14.28</title></circle><circle class="pt s2" cx="373.0" cy="106.9" r="4.5"><title>WACC FY24: 12.81</title></circle><circle class="pt s2" cx="470.0" cy="126.6" r="4.5"><title>WACC FY25: 12.12</title></circle></svg>
-          <ul class="legend"><li><i class="sw s1"></i>Cost of equity (Ke)</li><li><i class="sw s2"></i>WACC</li></ul><p class="cnote">Equity is almost the whole capital base, so WACC moves in step with the cost of equity.</p>
-        </article>
+          <p class="mfoot">Group report • 4 authors • FY2020-21 to FY2024-25</p><p class="cnote">Equity is almost the whole capital base, so WACC moves in step with the cost of equity.</p>
+        </div></div>
       </div>
-      <div class="mrow">
-        <article class="minfo">
-          <div class="mtop"><span class="mtag">MKTM503 • Brand the Unbranded</span><span class="mmeta">Group project • 4-member team</span></div>
-          <h4 class="mtitle">YAAD.Creates: Branding an Unbranded Photo Frame</h4>
+      <div class="mrow" tabindex="0" aria-label="YAAD.Creates: Branding an Unbranded Photo Frame">
+        <div class="mmain">
+          <div class="mleft">
+            <div class="mtop"><span class="mtag">MKTM503 • Brand the Unbranded</span><span class="mhint"></span></div>
+            <h4 class="mtitle">YAAD.Creates: Branding an Unbranded Photo Frame</h4>
+            <div class="kpis"><div><span>Revenue</span><b>₹26,642</b></div><div><span>Profit</span><b>₹16,189</b></div><div><span>Sales recorded</span><b>74</b></div></div>
+          </div>
+          <div class="mchart"><p class="ctitle">Cost vs revenue vs profit (₹)</p><svg viewBox="0 0 270 118" role="img" aria-label="YAAD.Creates cost, revenue and profit in rupees"><line class="gl" x1="34" x2="262" y1="96.0" y2="96.0"/><text class="ax" x="29" y="99.5" text-anchor="end">₹0</text><line class="gl" x1="34" x2="262" y1="53.0" y2="53.0"/><text class="ax" x="29" y="56.5" text-anchor="end">₹16k</text><line class="gl" x1="34" x2="262" y1="10.0" y2="10.0"/><text class="ax" x="29" y="13.5" text-anchor="end">₹32k</text><rect class="bar b1" x="55.0" y="67.9" width="48" height="28.1" rx="4"><title>Cost: ₹10.5k</title></rect><text class="bv" x="79.0" y="63.9">₹10.5k</text><text class="ax" x="79.0" y="112" text-anchor="middle">Cost</text><rect class="bar b2" x="124.0" y="24.4" width="48" height="71.6" rx="4"><title>Revenue: ₹26.6k</title></rect><text class="bv" x="148.0" y="20.4">₹26.6k</text><text class="ax" x="148.0" y="112" text-anchor="middle">Revenue</text><rect class="bar b3" x="193.0" y="52.5" width="48" height="43.5" rx="4"><title>Profit: ₹16.2k</title></rect><text class="bv" x="217.0" y="48.5">₹16.2k</text><text class="ax" x="217.0" y="112" text-anchor="middle">Profit</text></svg><ul class="legend"><li><i class="sw b1"></i>Cost</li><li><i class="sw b2"></i>Revenue</li><li><i class="sw b3"></i>Profit</li></ul></div>
+        </div>
+        <div class="mextra"><div>
           <p class="mdesc">Turned plain 4×4 and 5×7 frames into a personalised memory-keepsake brand with STP, brand identity and Instagram marketing. The launch Reel reached 1,597 views and brought 10+ customer enquiries.</p>
-          <div class="kpis"><div><span>Revenue</span><b>₹26,642</b></div><div><span>Profit</span><b>₹16,189</b></div><div><span>Sales recorded</span><b>74</b></div></div>
           <ul class="chips"><li>STP analysis</li><li>Brand identity</li><li>Digital marketing</li><li>Peer rating: 9/10</li></ul>
           <h4 class="tools-h">Tools Used</h4>
           <ul class="chips"><li>Instagram</li><li>Netlify website</li><li>Sales tracker</li><li>Customer survey</li></ul>
-          <p class="mfoot">Group project • MKTM503</p>
-        </article>
-        <article class="mchart">
-          <div class="ctop"><h4>YAAD: Cost vs Revenue vs Profit</h4><span class="mtag">MKTM503 Data</span></div>
-          <svg viewBox="0 0 520 290" role="img" aria-label="YAAD.Creates cost, revenue and profit in rupees"><line class="gl" x1="48" x2="504" y1="244.0" y2="244.0"/><text class="ax" x="40" y="248.0" text-anchor="end">₹0</text><line class="gl" x1="48" x2="504" y1="168.0" y2="168.0"/><text class="ax" x="40" y="172.0" text-anchor="end">₹10k</text><line class="gl" x1="48" x2="504" y1="92.0" y2="92.0"/><text class="ax" x="40" y="96.0" text-anchor="end">₹20k</text><line class="gl" x1="48" x2="504" y1="16.0" y2="16.0"/><text class="ax" x="40" y="20.0" text-anchor="end">₹30k</text><rect class="bar b1" x="90.0" y="164.6" width="96" height="79.4" rx="6"><title>Cost: ₹10,453</title></rect><text class="bv" x="138.0" y="156.6">₹10,453</text><text class="ax" x="138.0" y="266" text-anchor="middle">Cost</text><rect class="bar b2" x="228.0" y="41.5" width="96" height="202.5" rx="6"><title>Revenue: ₹26,642</title></rect><text class="bv" x="276.0" y="33.5">₹26,642</text><text class="ax" x="276.0" y="266" text-anchor="middle">Revenue</text><rect class="bar b3" x="366.0" y="121.0" width="96" height="123.0" rx="6"><title>Profit: ₹16,189</title></rect><text class="bv" x="414.0" y="113.0">₹16,189</text><text class="ax" x="414.0" y="266" text-anchor="middle">Profit</text></svg>
-          <ul class="legend"><li><i class="sw b1"></i>Cost</li><li><i class="sw b2"></i>Revenue</li><li><i class="sw b3"></i>Profit</li></ul><p class="cnote">Profit margin of about 60.8% on ₹26,642 revenue.</p>
-        </article>
+          <p class="mfoot">Group project • 4-member team • MKTM503</p><p class="cnote">Profit margin of about 60.8% on ₹26,642 revenue.</p>
+        </div></div>
       </div>
     </div>
   </div>
@@ -710,6 +724,11 @@ h1,.tl h3,.proj h3,.intro b,.logo{font-family:var(--title)}
     c.addEventListener('focus',function(){act(c)});
     c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act(c)}});
     if(hov)c.addEventListener('mouseenter',function(){act(c)});
+  });
+  var mrows=[].slice.call(document.querySelectorAll('.mrow')),ovl=matchMedia('(hover:hover) and (min-width:861px)');
+  mrows.forEach(function(r){
+    r.addEventListener('click',function(){if(ovl.matches)return;var o=r.classList.contains('open');mrows.forEach(function(x){x.classList.remove('open')});if(!o)r.classList.add('open')});
+    r.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!ovl.matches){e.preventDefault();r.click()}});
   });
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
