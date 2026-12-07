@@ -333,9 +333,21 @@ h1,.tl h3,.proj h3,.intro b,.logo{font-family:var(--title)}
   .mrow:hover .mextra,.mrow:focus-within .mextra{opacity:1;visibility:visible;transform:none}
 }
 @media(max-width:860px){.mmain{grid-template-columns:1fr}.mchart{max-width:340px}}
+/* cursor-following edge shadow */
+.edge-glow{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .9s ease;--mx:50vw;--my:50vh;--g:32,33,36;--ga:.46;
+  background:radial-gradient(circle 680px at var(--mx) var(--my),rgba(var(--g),var(--ga)) 0,rgba(var(--g),calc(var(--ga)*.5)) 42%,rgba(var(--g),0) 100%);
+  -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.9),rgba(0,0,0,.4) 90px,transparent 260px),linear-gradient(to left,rgba(0,0,0,.9),rgba(0,0,0,.4) 90px,transparent 260px),linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.4) 90px,transparent 260px),linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.4) 90px,transparent 260px);mask-image:linear-gradient(to right,rgba(0,0,0,.9),rgba(0,0,0,.4) 90px,transparent 260px),linear-gradient(to left,rgba(0,0,0,.9),rgba(0,0,0,.4) 90px,transparent 260px),linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.4) 90px,transparent 260px),linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.4) 90px,transparent 260px);-webkit-mask-composite:source-over;mask-composite:add}
+.edge-glow::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 110px rgba(32,33,36,.1)}
+.edge-glow.on{opacity:1}
+.edge-glow{--base:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .edge-glow{--g:255,255,255;--ga:.09}:root:not([data-theme="light"]) .edge-glow::before{display:none}}
+:root[data-theme="dark"] .edge-glow{--g:255,255,255;--ga:.09}
+:root[data-theme="dark"] .edge-glow::before{display:none}
+@media (hover:none),(prefers-reduced-motion:reduce){.edge-glow{display:none}}
 </style>
 </head>
 <body>
+<div class="edge-glow" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap">
@@ -445,7 +457,7 @@ h1,.tl h3,.proj h3,.intro b,.logo{font-family:var(--title)}
       <div class="group"><h3>Tools</h3><ul class="chips"><li>Alteryx</li><li>Power BI</li><li>Advanced Excel</li><li>Power Query</li><li>Pivot Tables</li><li>Jira</li><li>Canva</li></ul></div>
       <div class="group"><h3>AI</h3><ul class="chips"><li>LLM chatbots</li><li>RAG</li><li>Prompt engineering</li></ul></div>
       <div class="group"><h3>People skills</h3><ul class="chips"><li>Event planning</li><li>Coordination</li><li>Networking</li><li>Leadership</li><li>Teamwork</li></ul></div>
-      <div class="group"><h3>Beyond Analytics</h3><ul class="chips"><li>Volleyball</li><li>Singing</li><li>Video editing</li></ul></div>
+      <div class="group"><h3>Beyond Analytics</h3><ul class="chips"><li>Volleyball</li><li>Singing</li><li>Video editing</li><li>AI video generation</li></ul></div>
     </div>
   </div>
 </section>
@@ -730,6 +742,13 @@ h1,.tl h3,.proj h3,.intro b,.logo{font-family:var(--title)}
     r.addEventListener('click',function(){if(ovl.matches)return;var o=r.classList.contains('open');mrows.forEach(function(x){x.classList.remove('open')});if(!o)r.classList.add('open')});
     r.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!ovl.matches){e.preventDefault();r.click()}});
   });
+  var eg=document.querySelector('.edge-glow');
+  if(eg&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var tx=0,ty=0,gx=0,gy=0,live=false,raf=0;
+    var tick=function(){gx+=(tx-gx)*.09;gy+=(ty-gy)*.09;eg.style.setProperty('--mx',gx.toFixed(1)+'px');eg.style.setProperty('--my',gy.toFixed(1)+'px');raf=(Math.abs(tx-gx)>.3||Math.abs(ty-gy)>.3)?requestAnimationFrame(tick):0};
+    addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!live){live=true;gx=tx;gy=ty;eg.classList.add('on')}if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+    document.documentElement.addEventListener('mouseleave',function(){live=false;eg.classList.remove('on')});
+  }
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
